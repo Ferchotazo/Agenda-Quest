@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'" />
+  <title>Agenda Quest</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Barra superior -->
+    <header id="topbar">
+      <div class="brand"><span class="brand-gem"></span>AGENDA<br/>QUEST</div>
+      <div class="hero-badge" id="heroBadge" title="Ver héroe">
+        <canvas id="portrait" width="22" height="18"></canvas>
+        <div class="hb-info">
+          <div class="hb-row"><span id="heroName" class="hb-name">Héroe</span><span class="hb-lvl">NV <b id="heroLvl">1</b></span></div>
+          <div class="xpbar"><div id="xpFill"></div><span id="xpText">0 / 60 XP</span></div>
+        </div>
+      </div>
+      <div class="mini-stats">
+        <div class="ms"><i class="ic ic-atk"></i><span>ATK</span><b id="sAtk">0</b></div>
+        <div class="ms"><i class="ic ic-def"></i><span>DEF</span><b id="sDef">0</b></div>
+        <div class="ms"><i class="ic ic-vit"></i><span>VIT</span><b id="sVit">0</b></div>
+      </div>
+      <div class="gold-box" title="Oro">
+        <i class="coin"></i><b id="gold">0</b>
+        <small id="huntInfo">Caza hoy 0/100</small>
+      </div>
+      <nav class="topnav">
+        <button class="btn" data-open="hero"><i class="ic ic-hero"></i>Héroe</button>
+        <button class="btn" data-open="market"><i class="ic ic-shop"></i>Mercado</button>
+        <button class="btn btn-boss" data-open="boss"><i class="ic ic-skull"></i>Jefe</button>
+        <button class="btn" data-open="log"><i class="ic ic-book"></i>Crónica</button>
+        <button class="btn btn-icon" data-open="settings" title="Ajustes"><i class="ic ic-gear"></i></button>
+      </nav>
+    </header>
+
+    <!-- Escenario del juego -->
+    <section id="stage">
+      <canvas id="game"></canvas>
+      <div class="stage-frame"></div>
+    </section>
+
+    <!-- Calendario + Agenda -->
+    <main id="board">
+      <section class="panel cal-panel">
+        <div class="panel-head">
+          <button class="btn btn-sm" id="prevMonth">◀</button>
+          <h2 id="monthTitle">Mes</h2>
+          <button class="btn btn-sm" id="nextMonth">▶</button>
+          <button class="btn btn-sm btn-ghost" id="todayBtn">Hoy</button>
+        </div>
+        <div class="cal-dow"><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span></div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="cal-legend">
+          <span><i class="dot" style="background:#7ac8ff"></i>Tarea</span>
+          <span><i class="dot" style="background:#ffd447"></i>Evento</span>
+          <span><i class="dot" style="background:#8be38b"></i>Hábito</span>
+          <span><i class="dot done"></i>Completado</span>
+        </div>
+      </section>
+
+      <section class="panel agenda-panel">
+        <div class="panel-head">
+          <div class="tabs" id="agendaTabs">
+            <button class="tab active" data-tab="day">Día</button>
+            <button class="tab" data-tab="upcoming">Próximos 7 días</button>
+            <button class="tab" data-tab="overdue">Atrasadas <b id="overdueCount"></b></button>
+          </div>
+          <button class="btn btn-gold" id="addBtn">+ Nueva misión</button>
+        </div>
+        <div class="agenda-title" id="agendaTitle"></div>
+        <div class="agenda-list" id="agendaList"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modales -->
+  <div id="modalLayer" class="hidden"><div class="modal" id="modal"></div></div>
+  <div id="toasts"></div>
+
+  <script src="data.js"></script>
+  <script src="sprites.js"></script>
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
