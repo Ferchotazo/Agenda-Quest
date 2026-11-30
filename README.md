@@ -1,32 +1,27 @@
-# Agenda Quest
+# Agenda Quest ⚔️
 
-Agenda y calendario para Windows con alma de RPG pixel: completá tareas, subí de nivel, conseguí oro, equipá a tu héroe y derrotá jefes.
+Una agenda para Windows pero con onda de RPG pixel art. Cada tarea que completás te da experiencia y oro, subís de nivel, te comprás armas y armaduras para tu personaje y vas peleando contra jefes.
 
-## Cómo se actualiza
+La hice porque con una agenda normal no la usaba nunca. Así por lo menos tengo una excusa 😅
 
-1. Se hace un cambio en el código y se sube a la rama `main`.
-2. Si en `package.json` subió el número de `version` (por ejemplo `1.0.1` → `1.0.2`), GitHub Actions compila el instalador de Windows solo y lo publica en **Releases**.
-3. La app instalada busca versiones nuevas al abrirse y cada 4 horas, la descarga sola y avisa con un botón “Reiniciar”.
+## Cómo bajarla
 
-Tus datos (misiones, nivel, oro) se guardan aparte en `%APPDATA%\Agenda Quest\save.json` y no se pierden al actualizar.
+1. Andá a [Releases](https://github.com/Ferchotazo/Agenda-Quest/releases/latest) y bajate el `AgendaQuest-Instalador-....exe`
+2. Abrilo e instalá
+3. Si Windows te tira el cartel azul de "Windows protegió su PC", tocá **Más información** → **Ejecutar de todas formas**. Sale porque no pagué el certificado de Microsoft, no es un virus.
 
-## Probar cambios sin compilar (opcional)
+Se actualiza sola: cuando subo una versión nueva te aparece un botón para reiniciar y listo. Tu progreso no se pierde.
 
-Con [Node.js](https://nodejs.org) instalado:
+## Qué tiene
 
-```
-npm install
-npm start
-```
+- Calendario y agenda con tareas, eventos y hábitos
+- Recordatorios y alarmas
+- Las tareas tienen dificultad: cuanto más difícil, más experiencia y oro
+- Un mercado para equipar a tu personaje (espadas, armaduras, capas, mascotas, color de pelo...)
+- 7 jefes, cada uno en una zona distinta (pradera, bosque, desierto, volcán, etc.)
 
-Se abre la app directamente desde el código. Después de editar un archivo de `src/`, apretá **Ctrl+R** en la ventana para recargar.
+Tu partida se guarda en `%APPDATA%\Agenda Quest\save.json`, por si querés hacer un backup.
 
-## Estructura
+---
 
-- `src/data.js`: jefes, objetos del mercado, recompensas y regiones (el lugar más fácil para balancear el juego)
-- `src/sprites.js`: el pixel art (héroe, armas, monstruos) dibujado con mapas de caracteres
-- `src/game.js`: el motor del juego (fondos, combate, efectos)
-- `src/app.js`: calendario, agenda, recordatorios, alarmas, mercado y jefes
-- `src/style.css`: el estilo de la interfaz
-- `assets/`: el ícono en texto ( `npm install` lo reconstruye en `build/`)
-- `main.js`: ventana, bandeja del sistema, notificaciones y actualizaciones
+Si la querés correr desde el código, necesitás Node.js y después `npm install` y `npm start`.
