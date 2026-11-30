@@ -21,7 +21,3 @@ Se actualiza sola: cuando subo una versión nueva te aparece un botón para rein
 - 7 jefes, cada uno en una zona distinta (pradera, bosque, desierto, volcán, etc.)
 
 Tu partida se guarda en `%APPDATA%\Agenda Quest\save.json`, por si querés hacer un backup.
-
----
-
-Si la querés correr desde el código, necesitás Node.js y después `npm install` y `npm start`.
